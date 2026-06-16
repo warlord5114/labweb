@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --navy:#0B1628;--navy-light:#1a2a45;
+    --cyan:#00BFDF;--cyan-soft:#00D4F5;--cyan-pale:#E0F7FF;
+    --gold:#E8961A;--gold-pale:#FFF4DC;
+    --violet:#7251C4;--violet-pale:#EEE9FB;
+    --teal:#0D9488;--teal-pale:#E0FAF6;
+    --coral:#E0533A;--coral-pale:#FDECEA;
+    --green:#2E8B57;--green-pale:#E8F5EE;
+    --bg:#F8FAFD;--white:#FFFFFF;
+    --text:#0B1628;--muted:#5A6A84;--subtle:#8C9BB5;
+    --border:#E2E8F2;
+  }
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 48px;height:64px;
+    background:rgba(248,250,253,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:17px;
+    color:var(--navy);
+    letter-spacing:-0.3px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 3px rgba(0,191,223,0.2);
+    animation:pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(0,191,223,0.2);}50%{box-shadow:0 0 0 6px rgba(0,191,223,0.08);}}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{
+    font-size:13px;font-weight:500;color:var(--muted);
+    text-decoration:none;letter-spacing:0.02em;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--navy);}
+  .nav-cta{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px;font-weight:600;
+    background:var(--navy);color:#fff;
+    padding:8px 20px;border-radius:8px;
+    text-decoration:none;letter-spacing:0.01em;
+    transition:background 0.2s,transform 0.15s;
+  }
+  .nav-cta:hover{background:var(--navy-light);transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    padding:56px 48px 0;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  .hero-eyebrow{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;font-weight:600;
+    letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--cyan);
+    background:rgba(0,191,223,0.08);
+    padding:5px 14px;border-radius:20px;
+    border:1px solid rgba(0,191,223,0.2);
+    margin-bottom:24px;
+  }
+  .hero-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:48px;font-weight:700;line-height:1.08;
+    letter-spacing:-1.5px;
+    color:var(--navy);
+    max-width:700px;
+    margin-bottom:18px;
+  }
+  .hero-title em{
+    font-style:normal;
+    background:linear-gradient(135deg,#0B1628 0%,#1a6fa8 50%,#00BFdf 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-sub{
+    font-size:16px;font-weight:400;line-height:1.7;
+    color:var(--muted);max-width:560px;
+    margin-bottom:40px;
+  }
+
+  /* MAIN PIPELINE VISUAL */
+  .pipeline-container{
+    width:100%;
+    max-width:1100px;
+    margin:0 auto;
+    position:relative;
+  }
+  .pipeline-bg{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04),0 8px 32px rgba(11,22,40,0.06);
+    padding:48px 40px 40px;
+    position:relative;
+  }
+
+  /* STAGE LABELS TOP */
+  .stage-row{
+    display:flex;justify-content:space-between;
+    align-items:flex-start;
+    gap:0;
+    margin-bottom:28px;
+    padding:0 8px;
+  }
+  .stage-label{
+    flex:1;
+    text-align:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:10px;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--subtle);
+    padding:0 4px;
+  }
+
+  /* SVG PIPELINE */
+  .pipeline-svg-wrap{
+    width:100%;
+    position:relative;
+  }
+  .pipeline-svg-wrap svg{width:100%;height:auto;display:block;}
+
+  /* APPLICATION CARDS */
+  .app-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+    margin-top:28px;
+  }
+  .app-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 10px;
+    text-align:center;
+    transition:transform 0.2s,box-shadow 0.2s,border-color 0.2s;
+    cursor:default;
+    position:relative;
+    overflow:hidden;
+  }
+  .app-card::before{
+    content:'';
+    position:absolute;top:0;left:0;right:0;height:3px;
+    border-radius:12px 12px 0 0;
+    opacity:0;transition:opacity 0.3s;
+  }
+  .app-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,22,40,0.1);}
+  .app-card:hover::before{opacity:1;}
+  .app-card.bio::before{background:linear-gradient(90deg,#0D9488,#2E8B57);}
+  .app-card.gas::before{background:linear-gradient(90deg,#E8961A,#E0533A);}
+  .app-card.photo::before{background:linear-gradient(90deg,#7251C4,#00BFDF);}
+  .app-card.opto::before{background:linear-gradient(90deg,#00BFDF,#7251C4);}
+  .app-card.energy::before{background:linear-gradient(90deg,#E8961A,#E0533A);}
+  .app-card.flex::before{background:linear-gradient(90deg,#0D9488,#7251C4);}
+  .app-icon{
+    font-size:24px;margin-bottom:8px;display:block;
+    filter:none;
+  }
+  .app-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:10px;font-weight:600;
+    color:var(--navy);letter-spacing:0.04em;
+    line-height:1.3;
+  }
+  .app-sub{
+    font-size:9px;color:var(--subtle);
+    margin-top:3px;line-height:1.3;
+  }
+
+  /* STATS BAR */
+  .stats-bar{
+    display:flex;justify-content:center;gap:48px;
+    margin-top:40px;padding:24px 0;
+    border-top:1px solid var(--border);
+  }
+  .stat{text-align:center;}
+  .stat-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;font-weight:700;
+    color:var(--navy);letter-spacing:-0.5px;
+    line-height:1;
+  }
+  .stat-num span{color:var(--cyan);font-size:18px;}
+  .stat-label{
+    font-size:11px;color:var(--subtle);
+    margin-top:4px;letter-spacing:0.04em;
+  }
+
+  /* FOOTER STRIP */
+  .footer-strip{
+    display:flex;justify-content:center;align-items:center;gap:8px;
+    margin-top:48px;padding:20px;
+    font-size:12px;color:var(--subtle);
+  }
+
+  /* ANIMATIONS */
+  @keyframes flowDash{
+    from{stroke-dashoffset:200;}
+    to{stroke-dashoffset:0;}
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes atomFloat{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-4px);}
+  }
+  @keyframes glowPulse{
+    0%,100%{opacity:0.4;}
+    50%{opacity:0.9;}
+  }
+  @keyframes rotateSlow{
+    from{transform-origin:center;transform:rotate(0deg);}
+    to{transform-origin:center;transform:rotate(360deg);}
+  }
+  @keyframes shimmer{
+    0%{stroke-dashoffset:120;}
+    100%{stroke-dashoffset:0;}
+  }
+  @keyframes particleFlow{
+    0%{opacity:0;transform:translateX(-10px);}
+    20%{opacity:1;}
+    80%{opacity:1;}
+    100%{opacity:0;transform:translateX(10px);}
+  }
+
+  .hero{animation:fadeUp 0.6s ease both;}
+  .pipeline-bg{animation:fadeUp 0.7s 0.15s ease both;}
+  .app-grid .app-card:nth-child(1){animation:fadeUp 0.5s 0.3s ease both;opacity:0;animation-fill-mode:both;}
+  .app-grid .app-card:nth-child(2){animation:fadeUp 0.5s 0.38s ease both;opacity:0;animation-fill-mode:both;}
+  .app-grid .app-card:nth-child(3){animation:fadeUp 0.5s 0.46s ease both;opacity:0;animation-fill-mode:both;}
+  .app-grid .app-card:nth-child(4){animation:fadeUp 0.5s 0.54s ease both;opacity:0;animation-fill-mode:both;}
+  .app-grid .app-card:nth-child(5){animation:fadeUp 0.5s 0.62s ease both;opacity:0;animation-fill-mode:both;}
+  .app-grid .app-card:nth-child(6){animation:fadeUp 0.5s 0.70s ease both;opacity:0;animation-fill-mode:both;}
+
+  .flow-arrow{
+    stroke-dasharray:6 4;
+    animation:flowDash 3s linear infinite;
+  }
+  .flow-arrow-2{
+    stroke-dasharray:6 4;
+    animation:flowDash 3s 0.5s linear infinite;
+  }
+  .flow-arrow-3{
+    stroke-dasharray:6 4;
+    animation:flowDash 3s 1s linear infinite;
+  }
+  .flow-arrow-4{
+    stroke-dasharray:6 4;
+    animation:flowDash 3s 1.5s linear infinite;
+  }
+
+  .atom-float{animation:atomFloat 3s ease-in-out infinite;}
+  .atom-float-2{animation:atomFloat 3.5s 0.5s ease-in-out infinite;}
+  .atom-float-3{animation:atomFloat 4s 1s ease-in-out infinite;}
+  .glow-pulse{animation:glowPulse 2s ease-in-out infinite;}
+  .glow-pulse-2{animation:glowPulse 2.5s 0.4s ease-in-out infinite;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <div class="logo-dot"></div>
+    2D Materials Lab
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Research</a></li>
+    <li><a href="#">Publications</a></li>
+    <li><a href="#">People</a></li>
+    <li><a href="#">Facilities</a></li>
+    <li><a href="#">News</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Join the Lab</a>
+</nav>
+
+<main class="hero">
+  <div class="hero-eyebrow">Advanced 2D Materials Research</div>
+  <h1 class="hero-title">From <em>atomic layers</em><br>to real-world impact</h1>
+  <p class="hero-sub">Pioneering the synthesis, engineering, and application of two-dimensional materials — building tomorrow's sensors, electronics, and energy systems one atom at a time.</p>
+
+  <div class="pipeline-container">
+    <div class="pipeline-bg">
+
+      <div class="stage-row">
+        <div class="stage-label">2D Materials</div>
+        <div class="stage-label">Wafer Synthesis</div>
+        <div class="stage-label">Material Engineering</div>
+        <div class="stage-label">Device Fabrication</div>
+        <div class="stage-label">Applications</div>
+      </div>
+
+      <div class="pipeline-svg-wrap">
+        <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img">
+          <title>Research workflow from 2D materials to applications</title>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#B0BFDB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#00BFDF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <filter id="softglow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <radialGradient id="waferGrad" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#E8F5FF"/>
+              <stop offset="100%" stop-color="#C5DEFF"/>
+            </radialGradient>
+            <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00BFDF" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#00BFDF" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E8961A" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#E8961A" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="channelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00BFDF" stop-opacity="0"/>
+              <stop offset="30%" stop-color="#00BFDF" stop-opacity="0.12"/>
+              <stop offset="70%" stop-color="#7251C4" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#7251C4" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- FLOW CHANNEL BACKGROUND -->
+          <rect x="0" y="90" width="960" height="120" rx="60" fill="url(#channelGrad)"/>
+
+          <!-- === STAGE 1: 2D MATERIALS (x=30-160) === -->
+          <!-- Hexagonal lattice representation -->
+          <!-- Glow -->
+          <ellipse cx="95" cy="150" rx="65" ry="65" fill="url(#glowCyan)" class="glow-pulse"/>
+
+          <!-- Honeycomb hexagons - MoS2 style -->
+          <g class="atom-float">
+            <!-- Layer 1 (bottom) - gold/Mo -->
+            <polygon points="95,178 109,170 109,154 95,146 81,154 81,170" fill="none" stroke="#E8961A" stroke-width="1.5" opacity="0.5"/>
+            <!-- Layer 2 (middle) - cyan/S -->
+            <polygon points="95,168 109,160 109,144 95,136 81,144 81,160" fill="rgba(0,191,223,0.08)" stroke="#00BFDF" stroke-width="1.5"/>
+            <!-- Layer 3 (top) -->
+            <polygon points="95,158 109,150 109,134 95,126 81,134 81,150" fill="rgba(0,191,223,0.12)" stroke="#00BFDF" stroke-width="2"/>
+
+            <!-- Atoms on lattice -->
+            <circle cx="95" cy="130" r="5" fill="#00BFDF" opacity="0.9"/>
+            <circle cx="109" cy="138" r="3.5" fill="#E8961A" opacity="0.9"/>
+            <circle cx="81" cy="138" r="3.5" fill="#E8961A" opacity="0.9"/>
+            <circle cx="109" cy="154" r="3.5" fill="#E8961A" opacity="0.9"/>
+            <circle cx="81" cy="154" r="3.5" fill="#E8961A" opacity="0.9"/>
+            <circle cx="95" cy="162" r="5" fill="#00BFDF" opacity="0.9"/>
+
+            <!-- Bond lines -->
+            <line x1="95" y1="130" x2="109" y2="138" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+            <line x1="95" y1="130" x2="81" y2="138" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+            <line x1="109" y1="138" x2="109" y2="154" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+            <line x1="81" y1="138" x2="81" y2="154" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+            <line x1="109" y1="154" x2="95" y2="162" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+            <line x1="81" y1="154" x2="95" y2="162" stroke="#8C9BB5" stroke-width="0.8" opacity="0.6"/>
+          </g>
+
+          <!-- Material labels -->
+          <text x="95" y="200" text-anchor="middle" font-family="Space Grotesk" font-size="10" font-weight="600" fill="#00BFDF" letter-spacing="0.05em">MoS₂ · WSe₂</text>
+          <text x="95" y="214" text-anchor="middle" font-family="Space Grotesk" font-size="10" font-weight="600" fill="#00BFDF" letter-spacing="0.05em">hBN · Graphene</text>
+          <text x="95" y="232" text-anchor="middle" font-family="Inter" font-size="9" fill="#8C9BB5">Atomically thin</text>
+
+          <!-- Arrow 1 -->
+          <line x1="168" y1="150" x2="200" y2="150" stroke="#00BFDF" stroke-width="1.5" marker-end="url(#arr-cyan)" class="flow-arrow"/>
+
+          <!-- === STAGE 2: WAFER SYNTHESIS (x=200-360) === -->
+          <ellipse cx="275" cy="150" rx="65" ry="65" fill="url(#glowGold)" class="glow-pulse-2"/>
+
+          <!-- Wafer circle -->
+          <ellipse cx="275" cy="148" rx="52" ry="52" fill="url(#waferGrad)" stroke="#B0BFDB" stroke-width="1"/>
+          <!-- Wafer flat edge -->
+          <path d="M 275 96 A 52 52 0 1 1 274.9 96" fill="url(#waferGrad)" stroke="#B0BFDB" stroke-width="1"/>
+          <!-- Flat notch -->
+          <line x1="235" y1="194" x2="315" y2="194" stroke="#8ab4e8" stroke-width="1.5"/>
+
+          <!-- Concentric rings (orientation marks) -->
+          <ellipse cx="275" cy="148" rx="38" ry="38" fill="none" stroke="#C5DEFF" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.7"/>
+          <ellipse cx="275" cy="148" rx="24" ry="24" fill="none" stroke="#C5DEFF" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>
+          <ellipse cx="275" cy="148" rx="10" ry="10" fill="rgba(0,191,223,0.15)" stroke="#8ab4e8" stroke-width="0.8"/>
+          <circle cx="275" cy="148" r="3" fill="#00BFDF" opacity="0.7"/>
+
+          <!-- CVD process indicators -->
+          <text x="242" y="108" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#8C9BB5" letter-spacing="0.08em">MOCVD</text>
+          <line x1="258" y1="110" x2="258" y2="118" stroke="#B0BFDB" stroke-width="0.8"/>
+          <circle cx="258" cy="120" r="2.5" fill="#E8961A" opacity="0.7"/>
+          <circle cx="275" cy="112" r="2.5" fill="#E8961A" opacity="0.7"/>
+          <circle cx="292" cy="116" r="2.5" fill="#00BFDF" opacity="0.7"/>
+
+          <text x="275" y="216" text-anchor="middle" font-family="Space Grotesk" font-size="10" font-weight="600" fill="#E8961A" letter-spacing="0.04em">4-inch wafer scale</text>
+          <text x="275" y="232" text-anchor="middle" font-family="Inter" font-size="9" fill="#8C9BB5">Epitaxial growth</text>
+
+          <!-- Arrow 2 -->
+          <line x1="342" y1="150" x2="374" y2="150" stroke="#00BFDF" stroke-width="1.5" marker-end="url(#arr-cyan)" class="flow-arrow-2"/>
+
+          <!-- === STAGE 3: MATERIAL ENGINEERING (x=380-540) === -->
+          <ellipse cx="455" cy="150" rx="65" ry="65" fill="url(#glowCyan)" class="glow-pulse"/>
+
+          <!-- Heterostructure stack -->
+          <g class="atom-float-2">
+            <!-- Stack of layers with offsets -->
+            <!-- Layer 5 (top, semi-transparent) -->
+            <rect x="408" y="108" width="94" height="10" rx="1" fill="rgba(114,81,196,0.15)" stroke="#7251C4" stroke-width="0.8"/>
+            <text x="455" y="116" text-anchor="middle" font-family="Inter" font-size="7" fill="#7251C4" font-weight="500">hBN</text>
+
+            <!-- Layer 4 -->
+            <rect x="412" y="120" width="86" height="12" rx="1" fill="rgba(0,191,223,0.2)" stroke="#00BFDF" stroke-width="1"/>
+            <text x="455" y="129.5" text-anchor="middle" font-family="Inter" font-size="7" fill="#0077a8" font-weight="600">MoS₂</text>
+
+            <!-- Layer 3 (active) - highlighted -->
+            <rect x="409" y="134" width="92" height="14" rx="1" fill="rgba(232,150,26,0.18)" stroke="#E8961A" stroke-width="1.2"/>
+            <text x="455" y="144" text-anchor="middle" font-family="Inter" font-size="7" fill="#8b5a00" font-weight="600">WSe₂ channel</text>
+
+            <!-- Layer 2 -->
+            <rect x="412" y="150" width="86" height="12" rx="1" fill="rgba(0,191,223,0.15)" stroke="#00BFDF" stroke-width="1"/>
+            <text x="455" y="159.5" text-anchor="middle" font-family="Inter" font-size="7" fill="#0077a8" font-weight="600">MoSe₂</text>
+
+            <!-- Layer 1 (substrate) -->
+            <rect x="406" y="164" width="98" height="10" rx="1" fill="rgba(176,191,219,0.3)" stroke="#8C9BB5" stroke-width="0.8"/>
+            <text x="455" y="172" text-anchor="middle" font-family="Inter" font-size="7" fill="#5A6A84" font-weight="500">SiO₂/Si substrate</text>
+
+            <!-- Doping arrows on side -->
+            <text x="395" y="128" font-family="Inter" font-size="8" fill="#E8961A" font-weight="600">n</text>
+            <text x="395" y="144" font-family="Inter" font-size="8" fill="#7251C4" font-weight="600">p</text>
+            <text x="395" y="160" font-family="Inter" font-size="8" fill="#E8961A" font-weight="600">n</text>
+          </g>
+
+          <text x="455" y="202" text-anchor="middle" font-family="Space Grotesk" font-size="10" font-weight="600" fill="#7251C4" letter-spacing="0.04em">vdW heterostructures</text>
+          <text x="455" y="218" text-anchor="middle" font-family="Inter" font-size="9" fill="#8C9BB5">Doping · Alloying · Strain</text>
+
+          <!-- Arrow 3 -->
+          <line x1="522" y1="150" x2="554" y2="150" stroke="#00BFDF" stroke-width="1.5" marker-end="url(#arr-cyan)" class="flow-arrow-3"/>
+
+          <!-- === STAGE 4: DEVICE FABRICATION (x=560-720) === -->
+          <ellipse cx="635" cy="150" rx="65" ry="65" fill="url(#glowGold)" class="glow-pulse-2"/>
+
+          <!-- FET device schematic -->
+          <g class="atom-float-3">
+            <!-- Substrate -->
+            <rect x="593" y="178" width="84" height="8" rx="1" fill="#D8E8F8" stroke="#8C9BB5" stroke-width="0.7"/>
+
+            <!-- Gate dielectric -->
+            <rect x="597" y="170" width="76" height="8" rx="1" fill="rgba(114,81,196,0.12)" stroke="#7251C4" stroke-width="0.8"/>
+
+            <!-- Channel (2D material) -->
+            <rect x="601" y="163" width="68" height="7" rx="1" fill="rgba(0,191,223,0.25)" stroke="#00BFDF" stroke-width="1.2"/>
+            <text x="635" y="169" text-anchor="middle" font-family="Inter" font-size="6.5" fill="#005a7a" font-weight="600">2D channel</text>
+
+            <!-- Source electrode -->
+            <rect x="593" y="153" width="18" height="12" rx="1" fill="#E8961A" opacity="0.85"/>
+            <text x="602" y="161.5" text-anchor="middle" font-family="Inter" font-size="7" fill="#fff" font-weight="600">S</text>
+
+            <!-- Drain electrode -->
+            <rect x="675" y="153" width="18" height="12" rx="1" fill="#E8961A" opacity="0.85"/>
+            <text x="684" y="161.5" text-anchor="middle" font-family="Inter" font-size="7" fill="#fff" font-weight="600">D</text>
+
+            <!-- Gate via -->
+            <rect x="628" y="140" width="14" height="14" rx="1" fill="#7251C4" opacity="0.85"/>
+            <text x="635" y="150" text-anchor="middle" font-family="Inter" font-size="7" fill="#fff" font-weight="600">G</text>
+            <line x1="635" y1="154" x2="635" y2="162" stroke="#7251C4" stroke-width="1.5"/>
+
+            <!-- Circuit symbol lines -->
+            <line x1="572" y1="159" x2="593" y2="159" stroke="#E8961A" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+            <line x1="693" y1="159" x2="706" y2="159" stroke="#E8961A" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+            <line x1="635" y1="130" x2="635" y2="140" stroke="#7251C4" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+
+            <!-- I-V curve miniature -->
+            <path d="M 604 132 Q 615 118 628 109 Q 636 104 645 104" fill="none" stroke="#00BFDF" stroke-width="1.5" opacity="0.8"/>
+            <line x1="600" y1="135" x2="648" y2="135" stroke="#D0DAEC" stroke-width="0.8"/>
+            <line x1="600" y1="135" x2="600" y2="100" stroke="#D0DAEC" stroke-width="0.8"/>
+          </g>
+
+          <text x="635" y="216" text-anchor="middle" font-family="Space Grotesk" font-size="10" font-weight="600" fill="#E8961A" letter-spacing="0.04em">FET · Photodetector</text>
+          <text x="635" y="232" text-anchor="middle" font-family="Inter" font-size="9" fill="#8C9BB5">EBL · ALD · Transfer</text>
+
+          <!-- Arrow 4 -->
+          <line x1="702" y1="150" x2="734" y2="150" stroke="#00BFDF" stroke-width="1.5" marker-end="url(#arr-cyan)" class="flow-arrow-4"/>
+
+          <!-- === STAGE 5: APPLICATIONS scatter (x=740-960) === -->
+          <ellipse cx="845" cy="150" rx="90" ry="75" fill="url(#glowCyan)" class="glow-pulse"/>
+
+          <!-- Mini application icons scattered -->
+          <!-- Biosensor -->
+          <circle cx="788" cy="122" r="22" fill="rgba(13,148,136,0.08)" stroke="rgba(13,148,136,0.25)" stroke-width="1"/>
+          <path d="M782 122 Q785 113 788 122 Q791 131 794 122" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="788" cy="122" r="3" fill="#0D9488" opacity="0.6"/>
+          <text x="788" y="152" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#0D9488">BIO</text>
+
+          <!-- Gas sensor -->
+          <circle cx="845" cy="108" r="22" fill="rgba(232,150,26,0.08)" stroke="rgba(232,150,26,0.25)" stroke-width="1"/>
+          <circle cx="838" cy="106" r="3.5" fill="none" stroke="#E8961A" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="845" cy="102" r="3.5" fill="none" stroke="#E8961A" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="852" cy="106" r="3.5" fill="none" stroke="#E8961A" stroke-width="1.2" opacity="0.7"/>
+          <line x1="838" y1="110" x2="838" y2="116" stroke="#E8961A" stroke-width="1" opacity="0.6"/>
+          <line x1="845" y1="106" x2="845" y2="116" stroke="#E8961A" stroke-width="1" opacity="0.6"/>
+          <line x1="852" y1="110" x2="852" y2="116" stroke="#E8961A" stroke-width="1" opacity="0.6"/>
+          <rect x="834" y="114" width="22" height="5" rx="1" fill="rgba(232,150,26,0.2)" stroke="#E8961A" stroke-width="0.8"/>
+          <text x="845" y="138" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#E8961A">GAS</text>
+
+          <!-- Photodetector / light -->
+          <circle cx="902" cy="122" r="22" fill="rgba(114,81,196,0.08)" stroke="rgba(114,81,196,0.25)" stroke-width="1"/>
+          <!-- sun rays -->
+          <circle cx="902" cy="122" r="7" fill="rgba(114,81,196,0.2)" stroke="#7251C4" stroke-width="1.2"/>
+          <line x1="902" y1="108" x2="902" y2="104" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="912" y1="112" x2="915" y2="109" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="916" y1="122" x2="920" y2="122" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="912" y1="132" x2="915" y2="135" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="892" y1="112" x2="889" y2="109" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="888" y1="122" x2="884" y2="122" stroke="#7251C4" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          <text x="902" y="152" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#7251C4">LIGHT</text>
+
+          <!-- Energy / solar -->
+          <circle cx="800" cy="178" r="22" fill="rgba(224,83,58,0.08)" stroke="rgba(224,83,58,0.25)" stroke-width="1"/>
+          <rect x="791" y="172" width="18" height="12" rx="1" fill="rgba(224,83,58,0.1)" stroke="#E0533A" stroke-width="1"/>
+          <line x1="791" y1="175" x2="809" y2="175" stroke="#E0533A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="791" y1="178" x2="809" y2="178" stroke="#E0533A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="791" y1="181" x2="809" y2="181" stroke="#E0533A" stroke-width="0.7" opacity="0.6"/>
+          <line x1="800" y1="170" x2="800" y2="166" stroke="#E0533A" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="800" cy="164" r="3" fill="#E0533A" opacity="0.7"/>
+          <text x="800" y="208" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#E0533A">ENERGY</text>
+
+          <!-- Optoelectronics LED symbol -->
+          <circle cx="858" cy="178" r="22" fill="rgba(0,191,223,0.08)" stroke="rgba(0,191,223,0.25)" stroke-width="1"/>
+          <polygon points="850,170 850,186 864,178" fill="rgba(0,191,223,0.25)" stroke="#00BFDF" stroke-width="1.2"/>
+          <line x1="864" y1="170" x2="864" y2="186" stroke="#00BFDF" stroke-width="1.5"/>
+          <line x1="866" y1="168" x2="869" y2="165" stroke="#00BFDF" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+          <line x1="866" y1="172" x2="870" y2="170" stroke="#00BFDF" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+          <text x="858" y="208" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#00BFDF">OPTO</text>
+
+          <!-- Flex electronics -->
+          <circle cx="912" cy="178" r="22" fill="rgba(46,139,87,0.08)" stroke="rgba(46,139,87,0.25)" stroke-width="1"/>
+          <path d="M898 178 Q902 168 908 178 Q914 188 920 178 Q924 172 926 178" fill="none" stroke="#2E8B57" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="898" cy="178" r="2" fill="#2E8B57" opacity="0.8"/>
+          <circle cx="908" cy="178" r="2" fill="#2E8B57" opacity="0.8"/>
+          <circle cx="920" cy="178" r="2" fill="#2E8B57" opacity="0.8"/>
+          <text x="912" y="208" text-anchor="middle" font-family="Space Grotesk" font-size="8" font-weight="600" fill="#2E8B57">FLEX</text>
+
+        </svg>
+      </div>
+
+      <!-- APPLICATION CARDS ROW -->
+      <div class="app-grid">
+        <div class="app-card bio">
+          <span class="app-icon">🧬</span>
+          <div class="app-name">Biosensing</div>
+          <div class="app-sub">Disease biomarker detection</div>
+        </div>
+        <div class="app-card gas">
+          <span class="app-icon">💨</span>
+          <div class="app-name">Gas Sensing</div>
+          <div class="app-sub">Sub-ppb sensitivity</div>
+        </div>
+        <div class="app-card photo">
+          <span class="app-icon">📡</span>
+          <div class="app-name">Photodetectors</div>
+          <div class="app-sub">Broadband UV–IR</div>
+        </div>
+        <div class="app-card opto">
+          <span class="app-icon">💡</span>
+          <div class="app-name">Optoelectronics</div>
+          <div class="app-sub">LEDs & modulators</div>
+        </div>
+        <div class="app-card energy">
+          <span class="app-icon">⚡</span>
+          <div class="app-name">Energy</div>
+          <div class="app-sub">Solar cells & storage</div>
+        </div>
+        <div class="app-card flex">
+          <span class="app-icon">🔬</span>
+          <div class="app-name">Flexible Electronics</div>
+          <div class="app-sub">Wearable & skin-mounted</div>
+        </div>
+      </div>
+
+    </div><!-- /pipeline-bg -->
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">2D Material Systems</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4<span>"</span></div>
+        <div class="stat-label">Wafer-Scale Growth</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">80<span>+</span></div>
+        <div class="stat-label">Publications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Application Domains</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3<span>nm</span></div>
+        <div class="stat-label">Layer Resolution</div>
+      </div>
+    </div>
+
+  </div><!-- /pipeline-container -->
+
+  <div class="footer-strip">
+    <span>Affiliated with the Dept. of Materials Science & Engineering</span>
+    <span style="color:var(--border);">·</span>
+    <span>Institute for Advanced 2D Materials</span>
+  </div>
+
+</main>
+
+</body>
+</html>
